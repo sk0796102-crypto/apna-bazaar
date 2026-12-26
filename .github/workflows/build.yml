@@ -11,8 +11,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Unzip ApnaBazaar Project
-        run: unzip -o ApnaBazaar_v1_0_Android_FullApp.zip -d project
-      - name: Set up JDK 17
+        run: unzip -o "$(ls -t *.zip | head -n 1)" -d project
+      - name: Setup JDK 17
         uses: actions/setup-java@v4
         with:
           java-version: '17'
@@ -27,10 +27,10 @@ jobs:
       - name: Upload ApnaBazaar APK
         uses: actions/upload-artifact@v4
         with:
-          name: ApnaBazaar-v1.0-APK
+          name: ApnaBazaar-v1.3-APK
           path: project/app/build/outputs/apk/debug/app-debug.apk
       - name: Upload ApnaBazaar AAB
         uses: actions/upload-artifact@v4
         with:
-          name: ApnaBazaar-v1.0-PlayStore-AAB
+          name: ApnaBazaar-v1.3-PlayStore-AAB
           path: project/app/build/outputs/bundle/release/app-release.aab
